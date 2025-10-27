@@ -1,0 +1,37 @@
+DATASET:
+  ROOT: '/data/s2024104100/ADA-CS/Digits_DomainNet/data/DomainNet-cleaned'
+  NAME: 'domainnet'
+#  SOURCE_DOMAINS: ['clipart', 'painting', 'real', 'sketch']
+#  TARGET_DOMAINS: ['clipart', 'painting', 'real', 'sketch']
+  SOURCE_DOMAINS: ['sketch']
+  TARGET_DOMAINS: ['real']
+  NUM_CLASS: 345
+
+DATALOADER:
+  BATCH_SIZE: 32
+
+OPTIM:
+#  NAME: 'Adadelta'
+  NAME: 'Adam'
+  SOURCE_LR: 0.001
+  BASE_LR_MULT: 0.1
+  ADAPT_LR: 0.0001
+
+TRAINER:
+  MAX_EPOCHS: 40
+  TRAIN_ON_SOURCE : False
+  MAX_UDA_EPOCHS: 0
+
+ADA:
+  DA : 'dann'
+  AL : 'random'
+  ROUNDS : [10, 12, 14, 16, 18]
+  BUDGET: 0.1
+
+LADA:
+  S_K : 5
+  S_M : 10
+  A_K : 5
+
+SEED: 0  # 0,1,2,3,4 for five random experiments
+
